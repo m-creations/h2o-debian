@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+# Snapshot packaging of the upstream master branch. The static libs
+# are built position-independent so libh2o-evloop.a can be linked
+# into shared libraries (libhclo).
+
+include /usr/share/dpkg/architecture.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+	  -DCMAKE_BUILD_TYPE=Release \
+	  -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+	  -DWITH_MRUBY=OFF \
+	  -DWITH_DTRACE=OFF \
+	  -DWITH_IO_URING=OFF \
+	  -DWITH_BROTLI=ON \
+	  -DWITH_ZSTD=ON
+
+override_dh_auto_test:
+	# The upstream suite needs a stack of perl modules and starts real
+	# servers; smoke-test the binaries instead.
+	obj-$(DEB_HOST_GNU_TYPE)/h2o --version
+	ar t obj-$(DEB_HOST_GNU_TYPE)/libh2o-evloop.a >/dev/null

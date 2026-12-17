@@ -1,0 +1,3 @@
+usr/include
+usr/lib/*/libh2o-evloop.a
+usr/lib/*/pkgconfig/libh2o-evloop.pc

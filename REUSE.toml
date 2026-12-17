@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
+version = 1
+
+# Debian packaging; debian/copyright quotes the copyright of h2o and its
+# bundled libraries, the changelog the earlier Debian packagers
+[[annotations]]
+path = ["debian/**", "COMMIT"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2017 Apollon Oikonomopoulos <apoikos@debian.org>",
+  "2017 Anton Gladky <gladk@debian.org>",
+  "2026 m-creations GmbH",
+]
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,41 @@
+Source: h2o
+Section: httpd
+Priority: optional
+Maintainer: m-creations GmbH <information@m-creations.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               pkg-config,
+               libssl-dev,
+               zlib1g-dev,
+               libbrotli-dev,
+               libzstd-dev
+Rules-Requires-Root: no
+Standards-Version: 4.6.2
+Homepage: https://h2o.examp1e.net/
+Vcs-Git: https://github.com/m-creations/h2o-debian.git
+Vcs-Browser: https://github.com/m-creations/h2o-debian
+
+Package: h2o
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: optimized HTTP/1.x, HTTP/2, HTTP/3 server
+ H2O is a new generation HTTP server that provides quicker response to
+ users with less CPU utilization when compared to older generation web
+ servers. Designed from ground-up, the server takes full advantage of
+ HTTP/2 and HTTP/3 features including prioritized content serving and
+ server push.
+ .
+ This is a snapshot build of the upstream master branch (upstream no
+ longer tags releases and declares master usable at any time).
+
+Package: libh2o-evloop-dev
+Architecture: any
+Depends: libssl-dev, zlib1g-dev, ${misc:Depends}
+Description: h2o library (evloop backend) - static library and headers
+ The h2o HTTP server embedded as a library, using its built-in event
+ loop. Ships the static, position-independent archive
+ libh2o-evloop.a, the h2o, picotls and quicly headers, and the
+ pkg-config file libh2o-evloop.pc.
+ .
+ Position-independent so that it can be linked into shared libraries
+ (the primary consumer is libhclo).
